@@ -1,0 +1,27 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Install dependencies for native modules
+RUN apk add --no-cache libc6-compat
+
+# Copy package files
+COPY package*.json ./
+COPY ../../packages/shared/package*.json /shared/
+
+# Install dependencies
+RUN npm ci
+
+# Copy shared package
+COPY ../../packages/shared /shared
+RUN cd /shared && npm run build
+
+# Copy source code
+COPY . .
+
+# Generate Prisma client
+RUN npx prisma generate
+
+EXPOSE 3001
+
+CMD ["npm", "run", "start:dev"]

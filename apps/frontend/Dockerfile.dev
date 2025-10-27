@@ -1,0 +1,21 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+COPY ../../packages/shared/package*.json /shared/
+
+# Install dependencies
+RUN npm ci
+
+# Copy shared package
+COPY ../../packages/shared /shared
+RUN cd /shared && npm run build
+
+# Copy source code
+COPY . .
+
+EXPOSE 3000
+
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

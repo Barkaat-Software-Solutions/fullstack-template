@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Generated files
+*.tsbuildinfo
+.turbo/
+
+# Environment files
+.env*
+
+# Logs
+*.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+prisma/migrations/
+
+# Uploads
+uploads/
+test-uploads/
+
+# SSL certificates
+*.pem
+*.crt
+*.key
+
+# Lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
